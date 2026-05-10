@@ -2,7 +2,7 @@ import Plugin from '../../../src/core/Plugin.js';
 
 export default class SsaPlugin extends Plugin {
   static id = 'ssa';
-  static version = '1.0.0';
+  static version = '1.1.0';
   static dependencies = [];
 
   async onEnable() {

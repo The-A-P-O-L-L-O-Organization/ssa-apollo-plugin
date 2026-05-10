@@ -1,5 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
-import { getGuildData, updateGuildData } from '../../../src/utils/db.js';
+import { getGuildData, updateGuildData } from '../../../../src/utils/db.js';
 
 export default {
   name: 'messageCreate',
@@ -16,6 +16,21 @@ export default {
     const monitored = data.monitored || {};
     const cfg = monitored[channelId];
     if (!cfg) return;
+
+    if (cfg.notifyUser && message.author.id === cfg.notifyUser) {
+      const embed = new EmbedBuilder()
+        .setColor(0x00BFFF)
+        .setTitle('User Speaking')
+        .setDescription(`${message.author} sent a message in ${message.channel}`)
+        .addFields(
+          { name: 'User', value: `${message.author}`, inline: true },
+          { name: 'Message', value: `[Jump!](${message.url})`, inline: true }
+        )
+        .setTimestamp();
+
+      await message.channel.send({ content: `<@&${cfg.roleId}>`, embeds: [embed] });
+      return;
+    }
 
     const lastActivity = data.lastActivity || {};
     const lastTime = lastActivity[channelId] || 0;

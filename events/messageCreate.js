@@ -1,5 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
-import { getGuildData, updateGuildData } from '../../../utils/db.js';
+import { getGuildData, updateGuildData } from '../../../src/utils/db.js';
 
 export default {
   name: 'messageCreate',

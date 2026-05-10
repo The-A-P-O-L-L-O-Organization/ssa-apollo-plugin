@@ -1,4 +1,4 @@
-import Plugin from '../../core/Plugin.js';
+import Plugin from '../../../src/core/Plugin.js';
 
 export default class SsaPlugin extends Plugin {
   static id = 'ssa';

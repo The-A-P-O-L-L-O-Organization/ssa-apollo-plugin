@@ -1,5 +1,5 @@
 import { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } from 'discord.js';
-import { updateGuildData, getGuildData } from '../../../utils/db.js';
+import { updateGuildData, getGuildData } from '../../../src/utils/db.js';
 
 const DEFAULT_THRESHOLD_MS = 12 * 60 * 60 * 1000;
 
